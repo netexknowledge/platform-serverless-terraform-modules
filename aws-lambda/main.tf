@@ -92,7 +92,7 @@ module "lambda_function" {
   build_in_docker              = local.build_in_docker
   docker_image                 = local.docker_image
   docker_additional_options    = local.docker_additional_options
-  function_name                = local.resource_name
+  function_name                = local.lambda_function_name
   handler                      = local.lambda_handler
   runtime                      = local.runtime
   timeout                      = local.timeout

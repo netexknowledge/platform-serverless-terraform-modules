@@ -11,7 +11,7 @@ variable "version_lambda_suffix" {
 }
 
 variable "parameters" {
-  description = "Lamba parameters to be passed to the module. The function_name should be converted to <tags.product>-<tags.environment>-<tags.project>-<value_of_function_name>"
+  description = "Lamba parameters to be passed to the module. The function_name should be converted to <tags.product>-<tags.environment>-<tags.project>-<value_of_function_name>. Optional function_name_override sets the exact AWS function name instead (e.g. to adopt an existing lambda)."
   type        = any
   default = {
     function_name       = "",

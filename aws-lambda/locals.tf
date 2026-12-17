@@ -19,4 +19,10 @@ locals {
   resource_path_multiregion = format("%s/%s/%s/%s", var.tags["product"], var.tags["environment"], var.tags["project"], var.parameters.function_name)
 
   aws_account_id = data.aws_caller_identity.current.account_id
+
+  # Nombre real de la funcion en AWS. Por defecto <product>-<project>-<function_name>;
+  # function_name_override permite adoptar una lambda ya existente (el nombre no se
+  # puede cambiar en AWS). Solo afecta al nombre de la funcion: roles, layers y
+  # DD_SERVICE siguen usando resource_name.
+  lambda_function_name = try(var.parameters.function_name_override, null) != null && try(var.parameters.function_name_override, "") != "" ? var.parameters.function_name_override : local.resource_name
 }
